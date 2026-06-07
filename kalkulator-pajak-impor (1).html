@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Pajak Impor Indonesia 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1F3A;
+    --navy-mid: #162D4E;
+    --navy-light: #1E3A5F;
+    --accent: #2E8BFF;
+    --accent-glow: rgba(46,139,255,0.15);
+    --accent-light: #6AADFF;
+    --gold: #F5A623;
+    --gold-light: #FFD07A;
+    --green: #22C07A;
+    --green-bg: rgba(34,192,122,0.1);
+    --red: #FF5A5A;
+    --red-bg: rgba(255,90,90,0.1);
+    --amber: #F5A623;
+    --amber-bg: rgba(245,166,35,0.12);
+    --text-primary: #F0F4FF;
+    --text-secondary: rgba(240,244,255,0.65);
+    --text-tertiary: rgba(240,244,255,0.38);
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+    --surface: rgba(255,255,255,0.04);
+    --surface-hover: rgba(255,255,255,0.08);
+    --surface-card: rgba(255,255,255,0.05);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 24px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .bg-grid {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      linear-gradient(rgba(46,139,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46,139,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none; z-index: 0;
+  }
+  .bg-glow-1 {
+    position: fixed; top: -200px; right: -100px; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(46,139,255,0.08) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .bg-glow-2 {
+    position: fixed; bottom: -200px; left: -100px; width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245,166,35,0.06) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  header {
+    z-index: 10;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    background: rgba(11,31,58,0.8);
+    position: sticky; top: 0;
+  }
+  .header-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--text-primary);
+  }
+  .logo-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #1A6FCC);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .logo-text { font-family: 'DM Serif Display', serif; font-size: 17px; }
+  .logo-text span { color: var(--accent-light); }
+  .header-badge {
+    font-size: 11px; padding: 4px 10px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(46,139,255,0.3);
+    border-radius: 20px; color: var(--accent-light);
+  }
+
+  .hero {
+    position: relative; z-index: 1;
+    text-align: center; padding: 64px 24px 48px;
+    max-width: 700px; margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+    color: var(--accent-light); text-transform: uppercase;
+    background: var(--accent-glow);
+    border: 1px solid rgba(46,139,255,0.25);
+    padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 20px;
+    animation: fadeDown 0.5s ease;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.15; margin-bottom: 16px;
+    color: var(--text-primary);
+    animation: fadeDown 0.5s ease 0.1s both;
+  }
+  .hero h1 em { color: var(--accent-light); font-style: italic; }
+  .hero p {
+    font-size: 16px; color: var(--text-secondary); line-height: 1.7;
+    animation: fadeDown 0.5s ease 0.2s both;
+  }
+
+  .main-wrap {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto; padding: 0 24px 80px;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .main-wrap { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+  }
+
+  .tab-panel { animation: fadeDown 0.4s ease 0.3s both; }
+  .tab-switcher {
+    display: flex; gap: 4px; padding: 4px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 20px;
+  }
+  .tab-btn {
+    flex: 1; padding: 10px 8px; border: none;
+    background: transparent; color: var(--text-secondary);
+    border-radius: var(--radius-md); cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    transition: all 0.2s; line-height: 1.3; text-align: center;
+  }
+  .tab-btn svg { display: block; margin: 0 auto 5px; width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+  .tab-btn.active { background: var(--accent); color: #fff; box-shadow: 0 4px 20px rgba(46,139,255,0.35); }
+  .tab-btn:hover:not(.active) { background: var(--surface-hover); color: var(--text-primary); }
+
+  .card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    backdrop-filter: blur(8px);
+  }
+  .card + .card { margin-top: 16px; }
+
+  .card-title {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-tertiary);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-title::before {
+    content: ''; display: block; width: 16px; height: 2px;
+    background: var(--accent); border-radius: 2px;
+  }
+
+  .field { margin-bottom: 18px; }
+  .field-label {
+    font-size: 13px; color: var(--text-secondary);
+    margin-bottom: 7px; display: flex; align-items: center; gap: 8px;
+  }
+  .field-tip {
+    font-size: 10px; font-weight: 400;
+    background: rgba(46,139,255,0.12);
+    color: var(--accent-light);
+    padding: 2px 7px; border-radius: 6px;
+  }
+  .input-row { display: flex; gap: 8px; }
+
+  input[type="number"], select {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  input[type="number"]::placeholder { color: var(--text-tertiary); }
+  input[type="number"]:focus, select:focus {
+    border-color: var(--accent);
+    background: rgba(46,139,255,0.07);
+  }
+  input[type="number"].input-error {
+    border-color: #FF5A5A;
+    background: rgba(255,90,90,0.06);
+  }
+  select { cursor: pointer; }
+  select option { background: var(--navy-mid); }
+
+  .field-error {
+    font-size: 11px; color: #FF8F8F;
+    margin-top: 5px; display: none;
+  }
+  .field-error.visible { display: block; }
+
+  .currency-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 11px 14px; border-radius: var(--radius-md);
+    font-size: 14px; white-space: nowrap; font-weight: 500;
+    min-width: 48px; text-align: center; flex-shrink: 0;
+  }
+
+  .radio-group { display: flex; flex-direction: column; gap: 8px; }
+  .radio-opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer; transition: all 0.2s;
+    background: var(--surface);
+  }
+  .radio-opt:hover { border-color: var(--border-hover); background: var(--surface-hover); }
+  .radio-opt.selected { border-color: rgba(46,139,255,0.5); background: rgba(46,139,255,0.08); }
+  .radio-opt input[type="radio"] { margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+  .ro-title { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+  .ro-desc { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
+
+  .hint-info {
+    font-size: 12px; line-height: 1.6; color: #93C5FD;
+    background: rgba(46,139,255,0.09);
+    border: 1px solid rgba(46,139,255,0.2);
+    border-radius: var(--radius-md);
+    padding: 11px 14px; margin-top: 10px;
+  }
+  .hint-warn {
+    font-size: 12px; line-height: 1.6; color: var(--gold-light);
+    background: var(--amber-bg);
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: var(--radius-md);
+    padding: 11px 14px; margin-top: 10px;
+  }
+  .hint-success {
+    font-size: 12px; line-height: 1.6; color: #6EE7B7;
+    background: var(--green-bg);
+    border: 1px solid rgba(34,192,122,0.25);
+    border-radius: var(--radius-md);
+    padding: 11px 14px; margin-top: 10px;
+  }
+
+  /* Threshold indicator bar */
+  .threshold-bar-wrap {
+    margin-top: 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+  }
+  .threshold-bar-label { font-size: 11px; color: var(--text-tertiary); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .threshold-bar-track {
+    height: 6px; background: rgba(255,255,255,0.08);
+    border-radius: 3px; overflow: hidden; position: relative;
+  }
+  .threshold-bar-fill {
+    height: 100%; border-radius: 3px;
+    transition: width 0.3s ease, background 0.3s ease;
+    background: var(--accent);
+  }
+  .threshold-zones {
+    display: flex; margin-top: 6px; font-size: 10px; color: var(--text-tertiary);
+    justify-content: space-between;
+  }
+
+  .calc-btn {
+    width: 100%; padding: 15px;
+    background: var(--accent); color: #fff; border: none;
+    border-radius: var(--radius-md);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500;
+    cursor: pointer; margin-top: 8px;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 24px rgba(46,139,255,0.3);
+  }
+  .calc-btn:hover { background: #1A72E8; box-shadow: 0 6px 28px rgba(46,139,255,0.45); }
+  .calc-btn:active { transform: scale(0.99); }
+  .calc-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  .limit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .limit-item {
+    padding: 12px; border-radius: var(--radius-md);
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border); font-size: 12px;
+  }
+  .li-icon { font-size: 18px; margin-bottom: 4px; }
+  .li-name { color: var(--text-tertiary); margin-bottom: 2px; font-size: 11px; }
+  .li-val { font-weight: 500; color: var(--text-primary); font-size: 13px; }
+
+  .sidebar { }
+
+  .result-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    backdrop-filter: blur(8px);
+    display: none;
+  }
+  .result-card.visible { display: block; animation: fadeUp 0.35s ease; }
+
+  .result-total {
+    text-align: center;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .result-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--text-tertiary); margin-bottom: 10px;
+  }
+  .result-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    color: var(--accent-light);
+    line-height: 1.1; margin-bottom: 6px;
+  }
+  .result-sub { font-size: 13px; color: var(--text-tertiary); }
+
+  .breakdown-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .breakdown-row:last-of-type { border-bottom: none; }
+  .breakdown-name { font-size: 14px; color: var(--text-primary); font-weight: 400; }
+  .breakdown-desc { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+  .breakdown-val { font-size: 14px; font-weight: 500; text-align: right; white-space: nowrap; }
+  .val-gray { color: var(--text-secondary); }
+  .val-blue { color: var(--accent-light); }
+  .val-amber { color: var(--gold-light); }
+  .val-red { color: #FF8F8F; }
+  .val-green { color: #6EE7B7; }
+
+  .total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0 0; margin-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .total-label { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+  .total-val { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--accent-light); }
+
+  /* Dasar hukum badge strip */
+  .law-strip {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding: 12px 14px;
+    background: rgba(46,139,255,0.05);
+    border: 1px solid rgba(46,139,255,0.15);
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+  }
+  .law-badge {
+    font-size: 10px; font-weight: 500;
+    padding: 3px 8px; border-radius: 6px;
+    background: rgba(46,139,255,0.15);
+    color: var(--accent-light);
+    border: 1px solid rgba(46,139,255,0.25);
+  }
+
+  .info-section {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .info-section + .info-section { margin-top: 8px; }
+  .info-toggle {
+    width: 100%; padding: 14px 18px;
+    background: var(--surface);
+    border: none; color: var(--text-primary);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.15s;
+  }
+  .info-toggle:hover { background: var(--surface-hover); }
+  .info-toggle svg { width: 16px; height: 16px; stroke: var(--text-tertiary); fill: none; stroke-width: 2; transition: transform 0.2s; flex-shrink: 0; }
+  .info-toggle.open svg { transform: rotate(180deg); }
+  .info-content {
+    display: none; padding: 16px 18px;
+    font-size: 13px; line-height: 1.8;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border);
+  }
+  .info-content.open { display: block; }
+  .info-content ul { padding-left: 18px; }
+  .info-content li { margin-bottom: 8px; }
+  .info-content b { color: var(--text-primary); font-weight: 500; }
+  .info-content a { color: var(--accent-light); }
+
+  .badge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+  .badge-green { background: var(--green-bg); color: #6EE7B7; border: 1px solid rgba(34,192,122,0.3); }
+  .badge-blue { background: var(--accent-glow); color: var(--accent-light); border: 1px solid rgba(46,139,255,0.3); }
+  .badge-amber { background: var(--amber-bg); color: var(--gold-light); border: 1px solid rgba(245,166,35,0.3); }
+
+  footer {
+    position: relative; z-index: 1;
+    text-align: center; padding: 32px 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--text-tertiary);
+    line-height: 1.8;
+  }
+  footer a { color: var(--accent-light); text-decoration: none; }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+  .empty-state {
+    text-align: center; padding: 40px 20px;
+    color: var(--text-tertiary); font-size: 13px; line-height: 2;
+  }
+  .empty-state svg { width: 48px; height: 48px; stroke: var(--border-hover); fill: none; stroke-width: 1.2; margin-bottom: 12px; }
+
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+  .section-subtitle {
+    font-size: 12px; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 12px; font-weight: 500;
+  }
+
+  @media (max-width: 480px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .limit-grid { grid-template-columns: 1fr 1fr; }
+    .card, .result-card { padding: 20px; }
+    .tab-btn { font-size: 11px; padding: 8px 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow-1"></div>
+<div class="bg-glow-2"></div>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🛃</div>
+      <span class="logo-text">Pajak<span>Impor</span>.id</span>
+    </a>
+    <div class="header-badge">PMK 4/2025 &amp; PMK 34/2025</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Diperbarui sesuai PMK 4/2025 &amp; PMK 34/2025
+  </div>
+  <h1>Hitung Pajak Impor<br><em>dengan Mudah</em></h1>
+  <p>Kalkulator pajak impor Indonesia berdasarkan peraturan terbaru yang masih berlaku.<br>Semua nominal dalam <strong>Rupiah (Rp)</strong>. Cocok untuk belanja online, oleh-oleh, hingga impor bisnis.</p>
+</div>
+
+<div class="main-wrap">
+
+  <!-- LEFT: FORM -->
+  <div class="tab-panel">
+
+    <div class="tab-switcher" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('kiriman')" id="tab-kiriman" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        Barang Kiriman
+        <div style="font-size:10px;opacity:0.8;">Belanja online</div>
+      </button>
+      <button class="tab-btn" onclick="switchTab('penumpang')" id="tab-penumpang" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.85a16 16 0 0 0 6.29 6.29l.95-.85a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Bawaan Penumpang
+        <div style="font-size:10px;opacity:0.8;">Dari luar negeri</div>
+      </button>
+      <button class="tab-btn" onclick="switchTab('umum')" id="tab-umum" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Impor Bisnis
+        <div style="font-size:10px;opacity:0.8;">Perusahaan / API</div>
+      </button>
+    </div>
+
+    <!-- ============================
+         PANEL KIRIMAN
+         Dasar hukum: PMK 96/2023 jo. PMK 4/2025
+         ============================ -->
+    <div id="panel-kiriman">
+      <div class="card">
+
+        <!-- Dasar hukum strip -->
+        <div class="law-strip">
+          <span class="law-badge">PMK 96/2023</span>
+          <span class="law-badge">PMK 4/2025</span>
+          <span style="font-size:11px;color:var(--text-tertiary);align-self:center;">Ketentuan Kepabeanan, Cukai &amp; Pajak Barang Kiriman</span>
+        </div>
+
+        <div class="card-title">Nilai Barang yang Dibeli (dalam Rupiah)</div>
+
+        <!-- Harga Barang (FOB) -->
+        <div class="field">
+          <div class="field-label">
+            Harga barang / Nilai FOB
+            <span class="field-tip">Sebelum ongkir &amp; asuransi</span>
+          </div>
+          <div class="input-row">
+            <div class="currency-pill">Rp</div>
+            <input type="number" id="k-harga" placeholder="Contoh: 750.000" min="0" step="1"
+              oninput="validatePositive(this,'err-k-harga'); updateThresholdBar()">
+          </div>
+          <div class="field-error" id="err-k-harga">Masukkan angka positif yang valid.</div>
+        </div>
+
+        <!-- Ongkir + Asuransi berdampingan -->
+        <div class="grid-2">
+          <div class="field">
+            <div class="field-label">Ongkos kirim / Freight <span class="field-tip">Opsional</span></div>
+            <div class="input-row">
+              <div class="currency-pill">Rp</div>
+              <input type="number" id="k-ongkir" placeholder="0" min="0" step="1"
+                oninput="validateNonNeg(this,'err-k-ongkir'); updateThresholdBar()">
+            </div>
+            <div class="field-error" id="err-k-ongkir">Masukkan angka 0 atau lebih.</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Asuransi / Insurance <span class="field-tip">Opsional</span></div>
+            <div class="input-row">
+              <div class="currency-pill">Rp</div>
+              <input type="number" id="k-asuransi" placeholder="0" min="0" step="1"
+                oninput="validateNonNeg(this,'err-k-asuransi'); updateThresholdBar()">
+            </div>
+            <div class="field-error" id="err-k-asuransi">Masukkan angka 0 atau lebih.</div>
+          </div>
+        </div>
+
+        <!-- CIF preview -->
+        <div class="hint-info" id="cif-preview" style="margin-top:0;margin-bottom:16px;">
+          ℹ️ <b>CIF (Cost + Insurance + Freight)</b> = Harga + Ongkir + Asuransi = <b id="cif-preview-val">—</b>
+        </div>
+
+        <!-- Threshold bar -->
+        <div class="threshold-bar-wrap" id="threshold-bar-wrap" style="display:none;">
+          <div class="threshold-bar-label">
+            <span>Nilai CIF Anda</span>
+            <span id="tb-amount">—</span>
+          </div>
+          <div class="threshold-bar-track">
+            <div class="threshold-bar-fill" id="tb-fill" style="width:0%;"></div>
+          </div>
+          <div class="threshold-zones">
+            <span>Rp 0</span>
+            <span id="tb-zone1">≤ Rp 47.700 (USD 3)</span>
+            <span id="tb-zone2">≤ Rp 23.850.000 (USD 1.500)</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-tertiary);margin-top:6px;" id="tb-tier-label"></div>
+        </div>
+
+        <!-- Jenis barang -->
+        <div class="field" style="margin-top:4px;">
+          <div class="field-label">Jenis barang</div>
+          <select id="k-jenis" onchange="updateKirimanHint()">
+            <option value="umum">Elektronik umum, mainan, aksesori, dll</option>
+            <option value="kosmetik">Kosmetik / Skincare / Parfum</option>
+            <option value="tas">Tas / Koper / Dompet</option>
+            <option value="sepatu">Sepatu / Alas kaki / Sandal</option>
+            <option value="tekstil">Pakaian / Tekstil / Kain</option>
+            <option value="buku">Buku / Majalah</option>
+            <option value="suplemen">Suplemen / Vitamin</option>
+          </select>
+          <div id="k-hint" class="hint-info">
+            ℹ️ <span id="k-hint-text">Barang umum: tarif flat 7,5% bea masuk untuk nilai CIF Rp 47.701 – Rp 23.850.000.</span>
+          </div>
+        </div>
+
+        <!-- NPWP -->
+        <div class="field">
+          <div class="field-label">Status NPWP / NIK Anda</div>
+          <div class="radio-group">
+            <label class="radio-opt selected" id="ro-npwp-ya" onclick="selR('npwp','ya')">
+              <input type="radio" name="npwp" value="ya" checked>
+              <div><div class="ro-title">Punya NPWP / NIK terdaftar</div><div class="ro-desc">PPh Pasal 22 lebih rendah (2,5%) — berlaku jika nilai CIF &gt; Rp 23.850.000</div></div>
+            </label>
+            <label class="radio-opt" id="ro-npwp-tidak" onclick="selR('npwp','tidak')">
+              <input type="radio" name="npwp" value="tidak">
+              <div><div class="ro-title">Tidak punya / tidak yakin</div><div class="ro-desc">PPh Pasal 22 lebih tinggi (7,5%) — berlaku jika nilai CIF &gt; Rp 23.850.000</div></div>
+            </label>
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="hitungKiriman()">
+          <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+          Hitung Pajak Sekarang
+        </button>
+      </div>
+
+      <!-- INFO KIRIMAN -->
+      <div class="info-section" style="margin-top:16px;">
+        <button class="info-toggle" onclick="toggleInfo(this,'info1')">
+          📋 Aturan pajak barang kiriman (PMK 96/2023 &amp; PMK 4/2025)
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="info-content" id="info1">
+          <p style="margin-bottom:10px;font-size:12px;color:var(--text-tertiary);">Berdasarkan Pasal 2 PMK 96/2023 sebagaimana diubah oleh PMK 4/2025:</p>
+          <ul>
+            <li>Nilai CIF <b>≤ USD 3 (≈ Rp 47.700)</b>: <span class="badge badge-green">Bebas Bea Masuk</span> — tetap kena PPN 11%</li>
+            <li>Nilai CIF <b>USD 3 s.d. USD 1.500 (≈ Rp 47.701 – Rp 23.850.000)</b>: <span class="badge badge-blue">Bea Masuk flat 7,5%</span> + PPN 11% — <em>kecuali barang kategori khusus</em></li>
+            <li>Nilai CIF <b>&gt; USD 1.500 (≈ Rp 23.850.000)</b>: <span class="badge badge-amber">Tarif umum</span> sesuai HS Code + PPN 11% + PPh Pasal 22</li>
+            <li><b>Kategori tarif khusus</b> (selalu tarif umum, bukan flat 7,5%): tas, sepatu, tekstil/pakaian, dan alas kaki — sesuai Lampiran PMK 96/2023</li>
+            <li><b>Buku</b>: Bebas Bea Masuk dan bebas PPN (PMK 231/PMK.011/2019 jo. UU HPP)</li>
+            <li>CIF = Nilai Barang + Asuransi + Freight (Ongkos Kirim)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <button class="info-toggle" onclick="toggleInfo(this,'info2')">
+          💡 Apa itu FOB, CIF, PPN, PPh?
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="info-content" id="info2">
+          <ul>
+            <li><b>FOB (Free On Board)</b>: Harga barang saja, belum termasuk ongkir dan asuransi.</li>
+            <li><b>CIF (Cost, Insurance &amp; Freight)</b>: Harga total = FOB + Asuransi + Ongkir. Inilah dasar penghitungan bea masuk.</li>
+            <li><b>PPN 11%</b>: Pajak atas konsumsi barang/jasa. Dihitung dari nilai impor (CIF + Bea Masuk).</li>
+            <li><b>PPh Pasal 22</b>: Pajak penghasilan yang dipungut di muka saat impor. Bisa dikreditkan di SPT Tahunan jika punya NPWP.</li>
+            <li><b>Bea Masuk</b>: Pungutan negara untuk melindungi industri dalam negeri.</li>
+            <li><b>Nilai Impor</b>: CIF (Rp) + Bea Masuk — menjadi dasar penghitungan PPN dan PPh.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- END PANEL KIRIMAN -->
+
+    <!-- ============================
+         PANEL PENUMPANG
+         Dasar hukum: PMK 34/2025 jo. PMK 203/PMK.04/2017 & Permendag 36/2023
+         ============================ -->
+    <div id="panel-penumpang" style="display:none;">
+      <div class="card">
+
+        <div class="law-strip">
+          <span class="law-badge">PMK 34/2025</span>
+          <span class="law-badge">PMK 203/PMK.04/2017</span>
+          <span class="law-badge">Permendag 36/2023</span>
+        </div>
+
+        <div class="card-title">Barang Bawaan dari Luar Negeri</div>
+
+        <div class="field">
+          <div class="field-label">
+            Total nilai barang yang dibawa
+            <span class="field-tip">Dalam Rupiah (Rp)</span>
+          </div>
+          <div class="input-row">
+            <div class="currency-pill">Rp</div>
+            <input type="number" id="p-nilai" placeholder="Contoh: 12.000.000" min="0" step="1"
+              oninput="validatePositive(this,'err-p-nilai')">
+          </div>
+          <div class="field-error" id="err-p-nilai">Masukkan angka positif yang valid.</div>
+          <div class="hint-info" style="margin-top:10px;">
+            ℹ️ Berdasarkan <b>Pasal 4 PMK 34/2025</b>: batas bebas bea <b>USD 500 per orang per kedatangan</b> (≈ <b>Rp 7.950.000</b> dengan kurs Rp 15.900/USD). Kelebihan di atas batas tersebut yang dikenakan pajak.
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">Jenis barang dominan</div>
+          <select id="p-jenis">
+            <option value="20">Elektronik umum / aksesori</option>
+            <option value="25">Pakaian / Tekstil</option>
+            <option value="25">Tas / Koper</option>
+            <option value="25">Sepatu / Alas kaki</option>
+            <option value="10">Kosmetik / Parfum</option>
+            <option value="5">Makanan / Minuman</option>
+            <option value="15">Jam tangan / Perhiasan</option>
+          </select>
+        </div>
+
+        <div class="divider"></div>
+        <div class="section-subtitle">Batas Kuantitas Barang Bawaan Per Orang (Pasal 8 Permendag 36/2023)</div>
+
+        <div class="limit-grid">
+          <div class="limit-item">
+            <div class="li-icon">📱</div>
+            <div class="li-name">HP / Laptop / Tablet</div>
+            <div class="li-val">Maks 2 unit</div>
+          </div>
+          <div class="limit-item">
+            <div class="li-icon">👟</div>
+            <div class="li-name">Sepatu / Sandal</div>
+            <div class="li-val">Maks 2 pasang</div>
+          </div>
+          <div class="limit-item">
+            <div class="li-icon">👜</div>
+            <div class="li-name">Tas / Koper</div>
+            <div class="li-val">Maks 2 buah</div>
+          </div>
+          <div class="limit-item">
+            <div class="li-icon">👕</div>
+            <div class="li-name">Pakaian / Tekstil</div>
+            <div class="li-val">Maks 5 buah</div>
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="hitungPenumpang()" style="margin-top:20px;">
+          <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+          Hitung Pajak Sekarang
+        </button>
+      </div>
+    </div>
+    <!-- END PANEL PENUMPANG -->
+
+    <!-- ============================
+         PANEL IMPOR BISNIS / UMUM
+         Dasar hukum: UU Kepabeanan, PMK terkait PDRI
+         ============================ -->
+    <div id="panel-umum" style="display:none;">
+      <div class="card">
+
+        <div class="law-strip">
+          <span class="law-badge">UU Kepabeanan No.17/2006</span>
+          <span class="law-badge">PMK PDRI</span>
+          <span class="law-badge">Permendag 36/2023</span>
+        </div>
+
+        <div class="card-title">Nilai CIF Barang Impor</div>
+
+        <div class="hint-info" style="margin-bottom:18px;">
+          ℹ️ <b>CIF = Harga Barang (FOB) + Asuransi + Biaya Pengiriman</b>. Semua dalam Rupiah. Isi komponen di bawah untuk menghitung otomatis.
+        </div>
+
+        <div class="field">
+          <div class="field-label">Harga barang / FOB (Rp)</div>
+          <div class="input-row">
+            <div class="currency-pill">Rp</div>
+            <input type="number" id="u-fob" placeholder="Contoh: 50.000.000" min="0" step="1"
+              oninput="validatePositive(this,'err-u-fob')">
+          </div>
+          <div class="field-error" id="err-u-fob">Masukkan angka positif yang valid.</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <div class="field-label">Asuransi (Rp)</div>
+            <div class="input-row">
+              <div class="currency-pill">Rp</div>
+              <input type="number" id="u-asuransi" placeholder="0" min="0" step="1"
+                oninput="validateNonNeg(this,'err-u-asuransi')">
+            </div>
+            <div class="field-error" id="err-u-asuransi">Masukkan angka 0 atau lebih.</div>
+          </div>
+          <div class="field">
+            <div class="field-label">Ongkir / Freight (Rp)</div>
+            <div class="input-row">
+              <div class="currency-pill">Rp</div>
+              <input type="number" id="u-freight" placeholder="0" min="0" step="1"
+                oninput="validateNonNeg(this,'err-u-freight')">
+            </div>
+            <div class="field-error" id="err-u-freight">Masukkan angka 0 atau lebih.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">Tarif bea masuk (%) <span class="field-tip">Cek di insw.go.id sesuai HS Code</span></div>
+          <input type="number" id="u-bm" placeholder="Contoh: 5" min="0" max="200" step="0.5"
+            oninput="validateNonNeg(this,'err-u-bm')">
+          <div class="field-error" id="err-u-bm">Masukkan persentase 0–200.</div>
+        </div>
+
+        <div class="field">
+          <div class="field-label">Jenis importir</div>
+          <select id="u-importir">
+            <option value="2.5">Punya API (Angka Pengenal Impor) — PPh Pasal 22: 2,5%</option>
+            <option value="7.5">Tidak punya API — PPh Pasal 22: 7,5%</option>
+            <option value="15">Non-API, barang tertentu — PPh Pasal 22: 15%</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="field-label">Apakah termasuk barang mewah? (PPnBM)</div>
+          <div class="radio-group">
+            <label class="radio-opt selected" id="ro-ppnbm-tidak" onclick="selR('ppnbm','tidak')">
+              <input type="radio" name="ppnbm" value="0" checked>
+              <div><div class="ro-title">Tidak — barang biasa</div><div class="ro-desc">PPnBM = 0%</div></div>
+            </label>
+            <label class="radio-opt" id="ro-ppnbm-ya20" onclick="selR('ppnbm','ya20')">
+              <input type="radio" name="ppnbm" value="20">
+              <div><div class="ro-title">Ya — barang mewah (20%)</div><div class="ro-desc">Kendaraan tertentu, elektronik premium</div></div>
+            </label>
+            <label class="radio-opt" id="ro-ppnbm-ya40" onclick="selR('ppnbm','ya40')">
+              <input type="radio" name="ppnbm" value="40">
+              <div><div class="ro-title">Ya — barang mewah (40%)</div><div class="ro-desc">Yacht, pesawat pribadi, dll</div></div>
+            </label>
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="hitungUmum()">
+          <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+          Hitung Pajak Sekarang
+        </button>
+      </div>
+
+      <div class="info-section" style="margin-top:16px;">
+        <button class="info-toggle" onclick="toggleInfo(this,'info3')">
+          🔍 Cara cek HS Code barang Anda
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="info-content" id="info3">
+          <ul>
+            <li>HS Code menentukan berapa persen bea masuk yang berlaku untuk barang Anda.</li>
+            <li>Kunjungi <a href="https://insw.go.id/intr/detail-komoditas" target="_blank" rel="noopener">insw.go.id</a> untuk cek HS Code resmi Indonesia.</li>
+            <li>Masukkan nama barang dalam bahasa Inggris untuk hasil lebih akurat.</li>
+            <li>Contoh: "running shoes" → HS Code 6404.11.00.00 → Bea Masuk 25%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- END PANEL UMUM -->
+
+  </div><!-- end tab-panel -->
+
+  <!-- RIGHT: SIDEBAR RESULT -->
+  <div class="sidebar">
+
+    <div class="result-card visible" id="empty-state-card">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+        <div style="color:var(--text-secondary);font-size:14px;margin-bottom:6px;">Hasil perhitungan akan muncul di sini</div>
+        <div>Isi formulir di sebelah kiri, lalu klik <b style="color:var(--text-primary);">Hitung Pajak</b></div>
+      </div>
+    </div>
+
+    <!-- KIRIMAN RESULT -->
+    <div class="result-card" id="result-kiriman">
+      <div class="result-label">Total Estimasi Pajak &amp; Bea</div>
+      <div class="result-total">
+        <div class="result-amount" id="rk-total">Rp 0</div>
+        <div class="result-sub" id="rk-sub">—</div>
+      </div>
+      <div id="rk-status"></div>
+      <div id="rk-breakdown"></div>
+      <div style="font-size:11px;color:var(--text-tertiary);margin-top:16px;text-align:center;line-height:1.7;">
+        Perhitungan sesuai PMK 96/2023 jo. PMK 4/2025.<br>Kurs referensi: USD 1 ≈ Rp 15.900.<br>Bukan angka resmi — untuk estimasi pribadi.
+      </div>
+    </div>
+
+    <!-- PENUMPANG RESULT -->
+    <div class="result-card" id="result-penumpang">
+      <div class="result-label">Total Estimasi Pajak &amp; Bea</div>
+      <div class="result-total">
+        <div class="result-amount" id="rp-total">Rp 0</div>
+        <div class="result-sub" id="rp-sub">—</div>
+      </div>
+      <div id="rp-breakdown"></div>
+      <div style="font-size:11px;color:var(--text-tertiary);margin-top:16px;text-align:center;line-height:1.7;">
+        Berdasarkan PMK 34/2025 &amp; Permendag 36/2023.<br>Kurs referensi: USD 1 ≈ Rp 15.900. Estimasi saja.
+      </div>
+    </div>
+
+    <!-- UMUM RESULT -->
+    <div class="result-card" id="result-umum">
+      <div class="result-label">Total Estimasi PDRI</div>
+      <div class="result-total">
+        <div class="result-amount" id="ru-total">Rp 0</div>
+        <div class="result-sub" id="ru-sub">Pajak Dalam Rangka Impor</div>
+      </div>
+      <div id="ru-breakdown"></div>
+      <div style="font-size:11px;color:var(--text-tertiary);margin-top:16px;text-align:center;line-height:1.7;">
+        Estimasi saja. Nilai resmi ditetapkan Bea dan Cukai.
+      </div>
+    </div>
+
+    <!-- PANDUAN KOMPONEN -->
+    <div style="margin-top:16px;">
+      <div class="info-section">
+        <button class="info-toggle" onclick="toggleInfo(this,'info-comp')">
+          📚 Panduan komponen pajak impor
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="info-content" id="info-comp">
+          <ul>
+            <li><b>Bea Masuk</b>: Pungutan negara atas barang impor. Tarif berbeda tiap jenis barang (sesuai HS Code).</li>
+            <li><b>PPN 11%</b>: Berlaku untuk hampir semua barang. Dihitung dari Nilai Impor (CIF + Bea Masuk).</li>
+            <li><b>PPh Pasal 22</b>: Pajak muka saat impor. Dapat dikreditkan di SPT Tahunan jika punya NPWP.</li>
+            <li><b>PPnBM</b>: Khusus barang mewah (mobil mahal, kapal pesiar, dll).</li>
+            <li><b>PDRI</b>: Kependekan dari "Pajak Dalam Rangka Impor" = Bea Masuk + PPN + PPnBM + PPh Pasal 22.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <button class="info-toggle" onclick="toggleInfo(this,'info-reg')">
+          📄 Dasar hukum (single source of truth)
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="info-content" id="info-reg">
+          <ul>
+            <li><b>PMK 96/2023</b>: Ketentuan Kepabeanan, Cukai, dan Pajak atas Impor dan Ekspor Barang Kiriman</li>
+            <li><b>PMK 4/2025</b>: Perubahan Kedua atas PMK 96/2023 — memperbarui ambang batas dan tarif barang kiriman</li>
+            <li><b>PMK 34/2025</b>: Perubahan atas PMK 203/PMK.04/2017 — ketentuan impor barang bawaan penumpang (berlaku Februari 2025)</li>
+            <li><b>Permendag 36/2023</b>: Kebijakan dan Pengaturan Impor — membatasi kuantitas barang bawaan penumpang</li>
+            <li><b>UU Kepabeanan No.17/2006</b>: Undang-undang induk yang mengatur seluruh kepabeanan Indonesia</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end sidebar -->
+
+</div><!-- end main-wrap -->
+
+<footer>
+  <div>Berdasarkan PMK 96/2023 jo. PMK 4/2025 • PMK 34/2025 jo. PMK 203/PMK.04/2017 • Permendag 36/2023</div>
+  <div>Hasil kalkulasi bersifat estimasi dan tidak dapat dijadikan dasar hukum resmi.</div>
+  <div style="margin-top:8px;">Informasi resmi: <a href="https://www.beacukai.go.id" target="_blank" rel="noopener">beacukai.go.id</a> &nbsp;|&nbsp; <a href="https://insw.go.id" target="_blank" rel="noopener">insw.go.id</a></div>
+</footer>
+
+<script>
+// =====================================================
+// KURS REFERENSI — digunakan HANYA untuk konversi
+// ambang batas USD ke Rp pada tab Kiriman & Penumpang.
+// Semua INPUT pengguna sudah dalam Rupiah.
+// =====================================================
+const KURS = 15900; // Rp per USD (kurs referensi BI)
+
+// Ambang batas barang kiriman (PMK 96/2023 jo. PMK 4/2025 Pasal 2)
+const BATAS_BEBAS_IDR    = 3    * KURS; // USD 3   → Rp 47.700
+const BATAS_FLAT_IDR     = 1500 * KURS; // USD 1500→ Rp 23.850.000
+// Ambang batas bawaan penumpang (PMK 34/2025 Pasal 4)
+const BATAS_PENUMPANG_IDR = 500 * KURS; // USD 500 → Rp 7.950.000
+
+// =====================================================
+// FORMAT RUPIAH — format ribuan Indonesia
+// =====================================================
+function fmt(n) {
+  if (isNaN(n) || n === null) return 'Rp 0';
+  return 'Rp ' + Math.round(n).toLocaleString('id-ID');
+}
+
+// =====================================================
+// VALIDASI INPUT
+// =====================================================
+function validatePositive(input, errId) {
+  const val = parseFloat(input.value);
+  const err = document.getElementById(errId);
+  if (input.value !== '' && (isNaN(val) || val < 0)) {
+    input.classList.add('input-error');
+    err.classList.add('visible');
+    return false;
+  }
+  input.classList.remove('input-error');
+  err.classList.remove('visible');
+  return true;
+}
+
+function validateNonNeg(input, errId) {
+  const val = parseFloat(input.value);
+  const err = document.getElementById(errId);
+  if (input.value !== '' && (isNaN(val) || val < 0)) {
+    input.classList.add('input-error');
+    err.classList.add('visible');
+    return false;
+  }
+  input.classList.remove('input-error');
+  err.classList.remove('visible');
+  return true;
+}
+
+function hasErrors(ids) {
+  return ids.some(id => document.getElementById(id).classList.contains('visible'));
+}
+
+// =====================================================
+// THRESHOLD BAR — preview CIF vs ambang batas
+// =====================================================
+function updateThresholdBar() {
+  const harga    = parseFloat(document.getElementById('k-harga').value)    || 0;
+  const ongkir   = parseFloat(document.getElementById('k-ongkir').value)   || 0;
+  const asuransi = parseFloat(document.getElementById('k-asuransi').value) || 0;
+  const cif      = harga + ongkir + asuransi;
+
+  // update CIF preview
+  document.getElementById('cif-preview-val').textContent = cif > 0 ? fmt(cif) : '—';
+
+  const wrap = document.getElementById('threshold-bar-wrap');
+  if (cif <= 0) { wrap.style.display = 'none'; return; }
+  wrap.style.display = 'block';
+
+  document.getElementById('tb-amount').textContent = fmt(cif);
+
+  // Bar: scale against BATAS_FLAT_IDR * 1.5 as max
+  const MAX = BATAS_FLAT_IDR * 1.5;
+  const pct = Math.min(100, (cif / MAX) * 100);
+  const fill = document.getElementById('tb-fill');
+  fill.style.width = pct + '%';
+
+  let color, tierText;
+  if (cif <= BATAS_BEBAS_IDR) {
+    color = '#22C07A'; // green
+    tierText = '✅ Zona 1: Bebas Bea Masuk — tetap kena PPN 11%';
+  } else if (cif <= BATAS_FLAT_IDR) {
+    color = '#2E8BFF'; // blue
+    tierText = '🔵 Zona 2: Tarif Flat 7,5% Bea Masuk + PPN 11%';
+  } else {
+    color = '#F5A623'; // amber
+    tierText = '⚠️ Zona 3: Tarif Normal (sesuai HS Code) + PPN + PPh 22';
+  }
+  fill.style.background = color;
+  document.getElementById('tb-tier-label').textContent = tierText;
+  document.getElementById('tb-zone1').textContent = '≤ ' + fmt(BATAS_BEBAS_IDR);
+  document.getElementById('tb-zone2').textContent = '≤ ' + fmt(BATAS_FLAT_IDR);
+}
+
+// =====================================================
+// UI HELPERS
+// =====================================================
+function switchTab(t) {
+  ['kiriman','penumpang','umum'].forEach(x => {
+    document.getElementById('panel-' + x).style.display = x === t ? 'block' : 'none';
+    const btn = document.getElementById('tab-' + x);
+    btn.classList.toggle('active', x === t);
+    btn.setAttribute('aria-selected', x === t ? 'true' : 'false');
+    const rc = document.getElementById('result-' + x);
+    if (rc) rc.classList.remove('visible');
+  });
+  document.getElementById('empty-state-card').classList.add('visible');
+}
+
+function selR(group, val) {
+  document.querySelectorAll('[id^="ro-' + group + '-"]').forEach(el => el.classList.remove('selected'));
+  const el = document.getElementById('ro-' + group + '-' + val);
+  if (el) el.classList.add('selected');
+}
+
+function toggleInfo(btn, id) {
+  const c = document.getElementById(id);
+  c.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+
+function updateKirimanHint() {
+  const jenis = document.getElementById('k-jenis').value;
+  const hints = {
+    umum:     'Barang umum: tarif flat Bea Masuk 7,5% untuk nilai CIF ' + fmt(BATAS_BEBAS_IDR+1) + ' – ' + fmt(BATAS_FLAT_IDR) + '. Di bawah ' + fmt(BATAS_BEBAS_IDR) + ' bebas Bea Masuk.',
+    kosmetik: 'Kosmetik/skincare: tarif flat Bea Masuk 7,5% berlaku (PMK 96/2023). Perhatikan sertifikasi BPOM.',
+    tas:      '⚠️ Tas/koper: termasuk kategori khusus (Lampiran PMK 96/2023) → tarif Bea Masuk NORMAL sesuai HS Code, bukan flat 7,5%.',
+    sepatu:   '⚠️ Sepatu/alas kaki: kategori khusus → tarif Bea Masuk NORMAL sesuai HS Code. Estimasi bea masuk 25%.',
+    tekstil:  '⚠️ Pakaian/tekstil: kategori khusus → tarif Bea Masuk NORMAL sesuai HS Code. Estimasi bea masuk 25%.',
+    buku:     'Buku: Bebas Bea Masuk (0%) dan Bebas PPN sesuai ketentuan. Tidak ada pajak yang dikenakan.',
+    suplemen: 'Suplemen/vitamin: tarif flat 7,5% berlaku. Perhatikan izin edar BPOM untuk kiriman komersial.',
+  };
+  const hintEl = document.getElementById('k-hint');
+  const isWarn = ['tas','sepatu','tekstil'].includes(jenis);
+  hintEl.className = isWarn ? 'hint-warn' : 'hint-info';
+  hintEl.innerHTML = (isWarn ? '⚠️ ' : 'ℹ️ ') + '<span id="k-hint-text">' + (hints[jenis] || hints.umum) + '</span>';
+}
+
+function showResult(activeId) {
+  ['kiriman','penumpang','umum'].forEach(x => {
+    const el = document.getElementById('result-' + x);
+    if (el) el.classList.remove('visible');
+  });
+  document.getElementById('empty-state-card').classList.remove('visible');
+  const target = document.getElementById('result-' + activeId);
+  if (target) {
+    target.classList.add('visible');
+    // smooth scroll to result on mobile
+    if (window.innerWidth <= 860) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+}
+
+function buildBreakdown(rows, totalLabel, totalVal) {
+  let html = '';
+  rows.forEach(r => {
+    html += `<div class="breakdown-row">
+      <div>
+        <div class="breakdown-name">${r.name}</div>
+        <div class="breakdown-desc">${r.desc || ''}</div>
+      </div>
+      <div class="breakdown-val ${r.cls || 'val-gray'}">${r.val}</div>
+    </div>`;
+  });
+  html += `<div class="total-row">
+    <div class="total-label">${totalLabel}</div>
+    <div class="total-val">${totalVal}</div>
+  </div>`;
+  return html;
+}
+
+// =====================================================
+// HITUNG KIRIMAN
+// Dasar hukum: PMK 96/2023 jo. PMK 4/2025
+// Semua nilai INPUT dalam Rupiah.
+// Perbandingan terhadap ambang batas juga dalam Rp.
+// =====================================================
+function hitungKiriman() {
+  // Ambil nilai dari form (semua dalam Rp)
+  const harga    = parseFloat(document.getElementById('k-harga').value)    || 0;
+  const ongkir   = parseFloat(document.getElementById('k-ongkir').value)   || 0;
+  const asuransi = parseFloat(document.getElementById('k-asuransi').value) || 0;
+  const jenis    = document.getElementById('k-jenis').value;
+  const npwp     = document.querySelector('input[name="npwp"]:checked').value;
+
+  // Validasi
+  if (harga <= 0) {
+    validatePositive(document.getElementById('k-harga'), 'err-k-harga');
+    document.getElementById('k-harga').focus();
+    return;
+  }
+  if (hasErrors(['err-k-harga','err-k-ongkir','err-k-asuransi'])) return;
+
+  // -------------------------------------------------------
+  // CIF = Harga Barang + Ongkos Kirim + Asuransi (Rp)
+  // Pasal 1 angka 3 PMK 96/2023
+  // -------------------------------------------------------
+  const cifIDR = harga + ongkir + asuransi;
+
+  const isKhusus = ['tas','sepatu','tekstil'].includes(jenis);
+  const isBuku   = jenis === 'buku';
+  const pphPct   = npwp === 'ya' ? 2.5 : 7.5;
+
+  let beaMasuk = 0, bmPct = 0, ppn = 0, pph = 0;
+  let statusHtml = '';
+
+  // -------------------------------------------------------
+  // LOGIKA TARIF (Pasal 2 PMK 96/2023 jo. PMK 4/2025)
+  // -------------------------------------------------------
+  if (isBuku) {
+    // Bebas Bea Masuk dan Bebas PPN (PMK 231/PMK.011/2019)
+    beaMasuk = 0; bmPct = 0; ppn = 0; pph = 0;
+    statusHtml = '<div class="hint-success" style="margin-bottom:16px;">✅ <b>Buku</b> — Bebas Bea Masuk (0%) dan Bebas PPN. Tidak ada pajak yang dikenakan.</div>';
+
+  } else if (cifIDR <= BATAS_BEBAS_IDR) {
+    // Zona 1: Bebas Bea Masuk, tetap kena PPN
+    beaMasuk = 0; bmPct = 0;
+    // Nilai Impor = CIF + BM = CIF + 0 = CIF
+    ppn = cifIDR * 0.11;
+    pph = 0;
+    statusHtml = '<div class="hint-success" style="margin-bottom:16px;">✅ <b>Zona 1</b> — Nilai CIF ≤ ' + fmt(BATAS_BEBAS_IDR) + ' (USD 3): Bebas Bea Masuk. Hanya PPN 11%.</div>';
+
+  } else if (cifIDR <= BATAS_FLAT_IDR && !isKhusus) {
+    // Zona 2: Tarif flat 7,5% + PPN
+    bmPct = 7.5;
+    beaMasuk = cifIDR * 0.075;
+    const nilaiImpor = cifIDR + beaMasuk;
+    ppn = nilaiImpor * 0.11;
+    pph = 0;
+    statusHtml = '<div class="hint-info" style="margin-bottom:16px;">🔵 <b>Zona 2</b> — Nilai CIF ' + fmt(BATAS_BEBAS_IDR+1) + ' – ' + fmt(BATAS_FLAT_IDR) + ': Bea Masuk flat 7,5% + PPN 11%.</div>';
+
+  } else {
+    // Zona 3: Tarif normal + PPh 22
+    if (jenis === 'tas')     bmPct = 15;
+    else if (jenis === 'sepatu')  bmPct = 25;
+    else if (jenis === 'tekstil') bmPct = 25;
+    else bmPct = 7.5; // elektronik > 1500, kosmetik > 1500, dll
+    beaMasuk = cifIDR * (bmPct / 100);
+    const nilaiImpor = cifIDR + beaMasuk;
+    ppn = nilaiImpor * 0.11;
+    pph = nilaiImpor * (pphPct / 100);
+    statusHtml = '<div class="hint-warn" style="margin-bottom:16px;">⚠️ <b>Zona 3</b> — Nilai CIF > ' + fmt(BATAS_FLAT_IDR) + ' atau barang kategori khusus: Tarif Normal + PPh Pasal 22 berlaku.</div>';
+  }
+
+  const total = beaMasuk + ppn + pph;
+
+  document.getElementById('rk-total').textContent = fmt(total);
+  document.getElementById('rk-sub').textContent = 'CIF: ' + fmt(harga) + ' + ' + fmt(ongkir) + ' + ' + fmt(asuransi) + ' = ' + fmt(cifIDR);
+  document.getElementById('rk-status').innerHTML = statusHtml;
+
+  const rows = [
+    { name: 'Nilai Barang (FOB)',   desc: 'Harga barang sebelum ongkir & asuransi',           val: fmt(harga),    cls: 'val-gray' },
+    { name: 'Ongkos Kirim (Freight)', desc: 'Komponen CIF',                                   val: fmt(ongkir),   cls: 'val-gray' },
+    { name: 'Asuransi (Insurance)', desc: 'Komponen CIF',                                     val: fmt(asuransi), cls: 'val-gray' },
+    { name: 'Nilai CIF',            desc: 'FOB + Freight + Asuransi — dasar penghitungan BM', val: fmt(cifIDR),   cls: 'val-blue' },
+    { name: 'Bea Masuk',            desc: bmPct + '% × CIF',                                  val: fmt(beaMasuk), cls: 'val-blue' },
+    { name: 'PPN 11%',              desc: '11% × (CIF + Bea Masuk)',                          val: fmt(ppn),      cls: 'val-amber' },
+  ];
+  if (pph > 0) {
+    rows.push({ name: 'PPh Pasal 22', desc: pphPct + '% × (CIF + Bea Masuk) — dapat dikreditkan dengan NPWP', val: fmt(pph), cls: 'val-red' });
+  }
+
+  document.getElementById('rk-breakdown').innerHTML = buildBreakdown(rows, 'Total Bea &amp; Pajak', fmt(total));
+  showResult('kiriman');
+}
+
+// =====================================================
+// HITUNG PENUMPANG
+// Dasar hukum: PMK 34/2025 jo. PMK 203/PMK.04/2017
+// Input dalam Rupiah.
+// =====================================================
+function hitungPenumpang() {
+  const nilaiIDR = parseFloat(document.getElementById('p-nilai').value) || 0;
+  const bmPct    = parseFloat(document.getElementById('p-jenis').value) || 20;
+
+  if (nilaiIDR <= 0) {
+    validatePositive(document.getElementById('p-nilai'), 'err-p-nilai');
+    document.getElementById('p-nilai').focus();
+    return;
+  }
+
+  if (nilaiIDR <= BATAS_PENUMPANG_IDR) {
+    document.getElementById('rp-total').textContent = 'Rp 0';
+    document.getElementById('rp-sub').textContent   = 'Nilai ≤ ' + fmt(BATAS_PENUMPANG_IDR) + ' (USD 500) — Bebas pajak! 🎉';
+    document.getElementById('rp-breakdown').innerHTML = '<div class="hint-success">✅ Nilai barang Anda di bawah batas bebas bea <b>' + fmt(BATAS_PENUMPANG_IDR) + ' (setara USD 500)</b> berdasarkan Pasal 4 PMK 34/2025. Tidak ada pajak yang perlu dibayar.</div>';
+    showResult('penumpang');
+    return;
+  }
+
+  // Kelebihan di atas batas bebas (Pasal 5 PMK 34/2025)
+  const kelebihan = nilaiIDR - BATAS_PENUMPANG_IDR;
+  const beaMasuk  = kelebihan * (bmPct / 100);
+  const nilaiImpor = kelebihan + beaMasuk;
+  const ppn       = nilaiImpor * 0.11;
+  const pph       = nilaiImpor * 0.075; // non-API
+  const total     = beaMasuk + ppn + pph;
+
+  document.getElementById('rp-total').textContent = fmt(total);
+  document.getElementById('rp-sub').textContent   = 'Kelebihan di atas ' + fmt(BATAS_PENUMPANG_IDR) + ': ' + fmt(kelebihan);
+
+  const rows = [
+    { name: 'Total nilai barang',   desc: 'Nilai seluruh barang bawaan',               val: fmt(nilaiIDR),           cls: 'val-gray'  },
+    { name: 'Bebas bea (USD 500)',  desc: 'Dibebaskan per Pasal 4 PMK 34/2025',        val: '(' + fmt(BATAS_PENUMPANG_IDR) + ')', cls: 'val-green' },
+    { name: 'Nilai kena pajak',     desc: 'Total nilai − batas bebas',                 val: fmt(kelebihan),          cls: 'val-gray'  },
+    { name: 'Bea Masuk',            desc: bmPct + '% × nilai kena pajak',              val: fmt(beaMasuk),           cls: 'val-blue'  },
+    { name: 'PPN 11%',              desc: '11% × (kelebihan + Bea Masuk)',             val: fmt(ppn),                cls: 'val-amber' },
+    { name: 'PPh Pasal 22 (7,5%)', desc: 'Non-API (Pasal 7 PMK 34/2025)',             val: fmt(pph),                cls: 'val-red'   },
+  ];
+  document.getElementById('rp-breakdown').innerHTML = buildBreakdown(rows, 'Total Bea &amp; Pajak', fmt(total));
+  showResult('penumpang');
+}
+
+// =====================================================
+// HITUNG IMPOR BISNIS / UMUM
+// Dasar hukum: UU Kepabeanan, PMK terkait PDRI
+// Semua input dalam Rupiah.
+// =====================================================
+function hitungUmum() {
+  const fob      = parseFloat(document.getElementById('u-fob').value)      || 0;
+  const asuransi = parseFloat(document.getElementById('u-asuransi').value) || 0;
+  const freight  = parseFloat(document.getElementById('u-freight').value)  || 0;
+  const bmPct    = parseFloat(document.getElementById('u-bm').value)       || 0;
+  const pphPct   = parseFloat(document.getElementById('u-importir').value);
+  const ppnbmPct = parseFloat(document.querySelector('input[name="ppnbm"]:checked').value);
+
+  if (fob <= 0) {
+    validatePositive(document.getElementById('u-fob'), 'err-u-fob');
+    document.getElementById('u-fob').focus();
+    return;
+  }
+  if (hasErrors(['err-u-fob','err-u-asuransi','err-u-freight','err-u-bm'])) return;
+
+  // CIF = FOB + Asuransi + Freight (semua dalam Rp)
+  const cif       = fob + asuransi + freight;
+  const beaMasuk  = cif * (bmPct / 100);
+  // Nilai Impor = CIF + Bea Masuk (dasar DPP PPN & PPnBM)
+  const nilaiImpor = cif + beaMasuk;
+  const ppn       = nilaiImpor * 0.11;
+  const ppnbm     = nilaiImpor * (ppnbmPct / 100);
+  // DPP PPh = Nilai Impor + PPnBM
+  const dppPPH    = nilaiImpor + ppnbm;
+  const pph       = dppPPH * (pphPct / 100);
+  const total     = beaMasuk + ppn + ppnbm + pph;
+
+  document.getElementById('ru-total').textContent = fmt(total);
+
+  const rows = [
+    { name: 'FOB (Harga Barang)',    desc: 'Harga barang sebelum ongkir & asuransi',      val: fmt(fob),       cls: 'val-gray'  },
+    { name: 'Asuransi',              desc: 'Komponen CIF',                                val: fmt(asuransi),  cls: 'val-gray'  },
+    { name: 'Freight / Ongkir',      desc: 'Komponen CIF',                                val: fmt(freight),   cls: 'val-gray'  },
+    { name: 'Nilai CIF',             desc: 'FOB + Asuransi + Freight — dasar hitung BM', val: fmt(cif),       cls: 'val-blue'  },
+    { name: 'Bea Masuk',             desc: bmPct + '% × CIF',                             val: fmt(beaMasuk),  cls: 'val-blue'  },
+    { name: 'Nilai Impor',           desc: 'CIF + Bea Masuk — dasar DPP PPN',             val: fmt(nilaiImpor),cls: 'val-gray'  },
+    { name: 'PPN 11%',               desc: '11% × Nilai Impor',                           val: fmt(ppn),       cls: 'val-amber' },
+  ];
+  if (ppnbm > 0) {
+    rows.push({ name: 'PPnBM', desc: ppnbmPct + '% × Nilai Impor (barang mewah)', val: fmt(ppnbm), cls: 'val-red' });
+  }
+  rows.push({ name: 'PPh Pasal 22', desc: pphPct + '% × (Nilai Impor + PPnBM)', val: fmt(pph), cls: 'val-red' });
+
+  document.getElementById('ru-breakdown').innerHTML = buildBreakdown(rows, 'Total PDRI', fmt(total));
+  showResult('umum');
+}
+
+// =====================================================
+// INISIALISASI
+// =====================================================
+updateKirimanHint();
+updateThresholdBar();
+</script>
+
+</body>
+</html>
